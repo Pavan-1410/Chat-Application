@@ -1,0 +1,22 @@
+# Dependencies
+**/node_modules/
+
+# Builds
+**/dist/
+**/.vite/
+
+# Secret environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
