@@ -93,15 +93,14 @@ export const useAuthStore = create((set,get)=>({
         if( !authUser || get().socket?.connected) return
 
         // pass user ID
-        const socket = io(BASE_URL,{
-            query:{
-                userId : authUser._id,
-            }
-        }
-        )
-        socket.connect()
-        // add some value to socket
-        set({socket : socket})
+            const socket = io(BASE_URL, {
+            withCredentials: true,
+            query: {
+                userId: authUser._id,
+            },
+            });
+
+            set({ socket });
 
         socket.on("getOnlineUsers",(userIds)=>{
             set({onlineUsers : userIds})
